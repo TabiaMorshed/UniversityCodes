@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Part A: Circles within Circles</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js"></script>
+</head>
+<body>
+<canvas id="canvas" width="600" height="600" style="border:1px solid black;"></canvas>
+<script>
+  const canvas = document.getElementById('canvas');
+  const gl = canvas.getContext('webgl');
+  if (!gl) {
+    alert('WebGL not supported');
+    throw new Error('WebGL not supported');
+  }
+
+  const circles = [];
+  let radius = 0.4;
+
+  // Vertex and Fragment shaders
+  const vertexShaderSrc = `
+    attribute vec2 a_position;
+    attribute vec3 a_color;
+    varying vec3 v_color;
+    void main() {
+      gl_Position = vec4(a_position, 0, 1);
+      v_color = a_color;
+    }
+  `;
+
+  const fragmentShaderSrc = `
+    precision mediump float;
+    varying vec3 v_color;
+    void main() {
+      gl_FragColor = vec4(v_color, 1.0);
+    }
+  `;
+
+  // Compile shaders
+  function compileShader(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      console.error(gl.getShaderInfoLog(shader));
+      throw new Error('Shader compile failed');
+    }
+    return shader;
+  }
+
+  const vertexShader = compileShader(gl.VERTEX_SHADER, vertexShaderSrc);
+  const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSrc);
+
+  // Create program
+  const program = gl.createProgram();
+  gl.attachShader(program, vertexShader);
+  gl.attachShader(program, fragmentShader);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.error(gl.getProgramInfoLog(program));
+    throw new Error('Program link failed');
+  }
+  gl.useProgram(program);
+
+  // Attributes
+  const aPositionLoc = gl.getAttribLocation(program, 'a_position');
+  const aColorLoc = gl.getAttribLocation(program, 'a_color');
+
+  // Buffers
+  const positionBuffer = gl.createBuffer();
+  const colorBuffer = gl.createBuffer();
+
+  function addCircle() {
+    const segments = 100; // Circle resolution
+    const vertices = [];
+    const colors = [];
+    const randomColor = [Math.random(), Math.random(), Math.random()];
+
+    for (let i = 0; i <= segments; i++) {
+      const theta = (i / segments) * 2 * Math.PI;
+      const x = radius * Math.cos(theta);
+      const y = radius * Math.sin(theta);
+      vertices.push(x, y);
+      colors.push(...randomColor);
+    }
+
+    circles.push({ vertices, colors });
+    radius -= 0.05; // Decrease radius for the next circle
+  }
+
+  canvas.addEventListener('click', () => {
+    if (radius > 0) {
+      addCircle();
+      draw();
+    }
+  });
+
+  function draw() {
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    circles.forEach(circle => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(circle.vertices), gl.STATIC_DRAW);
+      gl.vertexAttribPointer(aPositionLoc, 2, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aPositionLoc);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(circle.colors), gl.STATIC_DRAW);
+      gl.vertexAttribPointer(aColorLoc, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aColorLoc);
+
+      gl.drawArrays(gl.TRIANGLE_FAN, 0, circle.vertices.length / 2);
+    });
+  }
+
+  // Initialize
+  gl.clearColor(1, 1, 1, 1); // White background
+  addCircle(); // First circle
+  draw();
+</script>
+</body>
+</html>

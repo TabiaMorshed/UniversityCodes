@@ -1,0 +1,10 @@
+E:\3.2\SD 3200\PictureViewer\bin\Debug\PictureViewer.exe.config
+E:\3.2\SD 3200\PictureViewer\bin\Debug\PictureViewer.exe
+E:\3.2\SD 3200\PictureViewer\bin\Debug\PictureViewer.pdb
+E:\3.2\SD 3200\PictureViewer\obj\Debug\PictureViewer.csproj.AssemblyReference.cache
+E:\3.2\SD 3200\PictureViewer\obj\Debug\PictureViewer.Form1.resources
+E:\3.2\SD 3200\PictureViewer\obj\Debug\PictureViewer.Properties.Resources.resources
+E:\3.2\SD 3200\PictureViewer\obj\Debug\PictureViewer.csproj.GenerateResource.cache
+E:\3.2\SD 3200\PictureViewer\obj\Debug\PictureViewer.csproj.CoreCompileInputs.cache
+E:\3.2\SD 3200\PictureViewer\obj\Debug\PictureViewer.exe
+E:\3.2\SD 3200\PictureViewer\obj\Debug\PictureViewer.pdb

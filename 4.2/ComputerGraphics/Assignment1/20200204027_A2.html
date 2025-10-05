@@ -1,0 +1,93 @@
+<head>
+  <title>Creating Shapes with 08 Triangles</title>
+</head>
+<body>
+  <canvas id="webglcanvas" width="500" height="500">
+
+  </canvas>
+  <script>
+    var canvas = document.getElementById("webglcanvas");
+    var gl = canvas.getContext("webgl");
+
+    gl.clearColor(0.325, 0.51, 0.204, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    var vertexShaderSource =
+      `attribute vec3 a_coords;
+       void main() {
+        gl_Position = vec4(a_coords,1.0);
+       }`;
+      
+
+    var fragmentShaderSource =
+      `void main() {
+          gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+       }`;
+    
+    var Vertex_Shader = gl.createShader(gl.VERTEX_SHADER);
+    gl.shaderSource(Vertex_Shader, vertexShaderSource);
+    gl.compileShader(Vertex_Shader);
+
+    var Fragment_Shader = gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(Fragment_Shader, fragmentShaderSource);
+    gl.compileShader(Fragment_Shader);
+
+    var Program = gl.createProgram();
+
+    gl.attachShader(Program, Vertex_Shader);
+    gl.attachShader(Program, Fragment_Shader);
+    gl.linkProgram(Program);
+    gl.useProgram(Program);
+
+    var a_coords_location = gl.getAttribLocation(Program, "a_coords");
+    var coords = new Float32Array([
+  // Triangle 1
+  0.0, 0.0, 0.0,
+  -0.1, -0.15, 0.0,
+  0.1, -0.15, 0.0,
+
+  // Triangle 2
+  0.02, 0.02, 0.0,
+  0.12, -0.13, 0.0,
+  0.22, 0.02, 0.0,
+
+  // Triangle 3
+  -0.02, 0.02, 0.0,
+  -0.22, 0.02, 0.0,
+  -0.12, -0.13, 0.0,
+
+  // Triangle 4
+  -0.02, 0.04, 0.0,
+  -0.22, 0.04, 0.0,
+  -0.12, 0.19, 0.0,
+
+  // Triangle 5
+  0.02, 0.04, 0.0,
+  0.12, 0.19, 0.0,
+  0.22, 0.04, 0.0,
+
+  // Triangle 6
+  0.0, -0.32, 0.0,
+  -0.1, -0.17, 0.0,
+  0.1, -0.17, 0.0,
+
+  // Triangle 7
+  0.14, 0.21, 0.0,
+  0.24, 0.06, 0.0,
+  0.34, 0.21, 0.0,
+
+  // Triangle 8
+  -0.14, 0.21, 0.0,
+  -0.24, 0.06, 0.0,
+  -0.34, 0.21, 0.0,
+]);
+
+    var a_coords_buffer = gl.createBuffer();
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, a_coords_buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, coords, gl.STATIC_DRAW);
+    gl.vertexAttribPointer(a_coords_location, 3, gl.FLOAT, false, 0,0);
+    gl.enableVertexAttribArray(a_coords_location);
+    gl.drawArrays(gl.TRIANGLES, 0, 24);
+  </script>
+</body>

@@ -1,0 +1,16 @@
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\MathQuiz.Form1.resources
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\MathQuiz.csproj.GenerateResource.cache
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\MathQuiz.GeneratedMSBuildEditorConfig.editorconfig
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\MathQuiz.AssemblyInfoInputs.cache
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\MathQuiz.AssemblyInfo.cs
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\MathQuiz.csproj.CoreCompileInputs.cache
+E:\3.2\SD 3200\MathQuiz\bin\Debug\net8.0-windows\MathQuiz.exe
+E:\3.2\SD 3200\MathQuiz\bin\Debug\net8.0-windows\MathQuiz.deps.json
+E:\3.2\SD 3200\MathQuiz\bin\Debug\net8.0-windows\MathQuiz.runtimeconfig.json
+E:\3.2\SD 3200\MathQuiz\bin\Debug\net8.0-windows\MathQuiz.dll
+E:\3.2\SD 3200\MathQuiz\bin\Debug\net8.0-windows\MathQuiz.pdb
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\MathQuiz.dll
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\refint\MathQuiz.dll
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\MathQuiz.pdb
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\MathQuiz.genruntimeconfig.cache
+E:\3.2\SD 3200\MathQuiz\obj\Debug\net8.0-windows\ref\MathQuiz.dll

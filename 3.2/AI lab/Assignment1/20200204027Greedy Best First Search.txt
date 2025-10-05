@@ -1,0 +1,48 @@
+import heapq
+
+def greedy_best_first_search(graph, start, goal, heuristic):
+    priority_queue = [(heuristic(start), start)]
+    visited = set()
+
+    while priority_queue:
+        _, current_node = heapq.heappop(priority_queue)
+
+        if current_node == goal:
+            return True  # Goal reached
+
+        if current_node in visited:
+            continue
+
+        visited.add(current_node)
+
+        for neighbor in graph[current_node]:
+            if neighbor not in visited:
+                priority = heuristic(neighbor)
+                heapq.heappush(priority_queue, (priority, neighbor))
+
+    return False  # Goal not reached
+
+# Example usage:
+graph = {
+    (0, 0): [(0, 1), (1, 0)],
+    (0, 1): [(0, 0), (1, 1)],
+    (1, 0): [(0, 0), (1, 1)],
+    (1, 1): [(0, 1), (1, 0), (2, 1)],
+    (2, 1): [(1, 1), (2, 2)],
+    (2, 2): [(2, 1)]
+}
+
+start_node = (0, 0)
+goal_node = (2, 2)
+
+# Example heuristic function (distance)
+def distance(node):
+    return ((node[0] - goal_node[0]) ** 2 + (node[1] - goal_node[1]) ** 2) ** 0.5
+
+# Run the Greedy Best-First Search algorithm
+result = greedy_best_first_search(graph, start_node, goal_node, distance)
+
+if result:
+    print("Goal reached!")
+else:
+    print("Goal not reached.")

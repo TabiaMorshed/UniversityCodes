@@ -1,0 +1,22 @@
+# Ignore compiled executables
+*.exe
+*.o
+
+# Ignore temporary files
+*~
+*.bak
+*.tmp
+
+# Ignore large or unnecessary files that may have been in a project
+*.zip
+*.rar
+*.mp4
+*.mov
+*.iso
+*.dmg
+
+# Ignore common IDE/OS specific files
+.DS_Store
+.vscode/
+.idea/
+4.2/dataAnalytics/Assignment2/rating.csv
